@@ -19,19 +19,17 @@ public class GestorCinta {
     cintaProductos.put(p);
   }
   
+  public boolean intentarRetirar() {
+    int miValor = productosEnvasados.addAndGet(1);
+    boolean puedeRetirar = miValor <= envasadosMaximos;
+    if(puedeRetirar) {
+      System.out.println("Cantidad de envasados: " + miValor);
+    }
+    return puedeRetirar;
+  }
+  
   public Producto retirarProducto() throws InterruptedException {
     return cintaProductos.take();
-  }
-
-  public boolean finalizarEnvasado() {
-    boolean seguir = false;
-    int actual = productosEnvasados.get();
-    if(actual < envasadosMaximos) {
-      productosEnvasados.addAndGet(1);
-      System.out.println("Envasados totales: " + actual);
-      seguir = true;
-    }
-    return seguir;
   }
 
 }

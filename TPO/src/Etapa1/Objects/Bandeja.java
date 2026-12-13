@@ -1,4 +1,4 @@
-package Etapa1.Clases;
+package Etapa1.Objects;
 
 public class Bandeja {
   private String nombre;
@@ -68,7 +68,7 @@ public class Bandeja {
   }
 
   public String toString() {
-    return "Nombre: " + nombre + "\ncantPorciones: " + cantPorciones + "\npeso: " + peso + "\nproporcion: " + proporcion
-    + "\nestado: " + estado + "\ncaracteristicas de calidad: " + caractCalidad;
+    return "-Nombre: " + nombre + "\n-CantPorciones: " + cantPorciones + "\n-Peso: " + peso + "\n-Proporcion: " + proporcion
+    + "\n-Estado: " + estado + "\n-Caracteristicas de calidad: " + caractCalidad;
   }
 }
