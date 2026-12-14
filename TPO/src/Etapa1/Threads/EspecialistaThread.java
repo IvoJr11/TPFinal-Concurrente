@@ -21,7 +21,7 @@ public class EspecialistaThread implements Runnable {
 		int random;
 		try {
 			for(int i=1;i<=cantLotes;i++) {
-				random = ThreadLocalRandom.current().nextInt(1,20);
+				random = ThreadLocalRandom.current().nextInt(1,Bandeja.CANT_MAX_PORCIONES);
 				Bandeja bandeja = new Bandeja("Bandeja " + i, random);
 				realizarTarea(bandeja, i);
 				gestorMateriales.agregarBandeja(bandeja);

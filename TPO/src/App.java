@@ -7,6 +7,7 @@ import Etapa2.GestorCinta;
 import Etapa2.Threads.Envasador;
 import Etapa2.Threads.Operario;
 import Etapa3.EstacionSincronizada;
+import Etapa3.Threads.EspecialidadTecnico;
 import Etapa3.Threads.Tecnico;
 
 public class App {
@@ -18,8 +19,17 @@ public class App {
 		final int tecnicosPorEstacion = 10;
 		final int cantEstaciones = 5;
 		final int tamLote = 12;
+		if (cantLotesEtapa1 <=0 || cantOperarios <= 0 || cantEnvasadores <= 0 || cantEstaciones <= 0 || tamLote <= 0) {
+			throw new IllegalArgumentException("Los parámetros deben ser mayores que 1");
+		}
+		if (tecnicosPorEstacion <= 3) {
+			throw new IllegalArgumentException("Los tecnicos por estación deben ser como mínimo 4");
+		}
 		GestorLotes gestorLotes = new GestorLotes(tamLote, tecnicosPorEstacion, cantEstaciones);
 		GestorMateriales gestorMateriales = new GestorMateriales();
+		if (gestorLotes.equals(null) || gestorMateriales.equals(null)) {
+			throw new IllegalArgumentException("Los gestores no deben ser nulos");
+		}
 		primeraEtapa(cantLotesEtapa1, gestorMateriales);
 		segundaEtapa(gestorLotes, gestorMateriales, cantEnvasadores, cantOperarios, prodPorOperario);
 		terceraEtapa(gestorLotes, tecnicosPorEstacion, cantEstaciones);
@@ -57,10 +67,25 @@ public class App {
 		Thread[] listaTecnicos = new Thread[totalTecnicos];
 		EstacionSincronizada[] listaEstaciones = new EstacionSincronizada[m];
 		int k=0;
+		int resto;
 		for(int i=0;i<m;i++) {
 			listaEstaciones[i] = new EstacionSincronizada(t, g);
-			for(int j=0;j<t;j++) {
-				listaTecnicos[k] = new Thread(new Tecnico(listaEstaciones[i]), "(E" + i + "-T" + j + ")");
+			for(int j=1;j<=t;j++) {
+				resto = j%4; 
+				switch (resto) {
+					case 1:
+						listaTecnicos[k] = new Thread(new Tecnico(listaEstaciones[i], EspecialidadTecnico.VERF_PESO), "(E" + i + "-T" + j + ")");
+						break;
+					case 2:
+						listaTecnicos[k] = new Thread(new Tecnico(listaEstaciones[i], EspecialidadTecnico.VERF_ETIQUETADO), "(E" + i + "-T" + j + ")");
+						break;
+					case 3:
+						listaTecnicos[k] = new Thread(new Tecnico(listaEstaciones[i], EspecialidadTecnico.VERF_SELLADO), "(E" + i + "-T" + j + ")");
+						break;
+					case 0:
+						listaTecnicos[k] = new Thread(new Tecnico(listaEstaciones[i], EspecialidadTecnico.VER_ASPECTO), "(E" + i + "-T" + j + ")");
+						break;
+				}
 				k++;
 			}
 		}

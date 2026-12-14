@@ -7,6 +7,7 @@ public class Bandeja {
   private int proporcion;
   private String estado;
   private String caractCalidad;
+  public static final int CANT_MAX_PORCIONES = 20;
 
   public Bandeja(String n, int c) {
     this.nombre = n;
